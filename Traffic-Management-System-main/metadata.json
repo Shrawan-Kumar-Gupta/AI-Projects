@@ -1,0 +1,6 @@
+{
+  "name": "Traffic Management System",
+  "description": "A top-down bird's-eye traffic light and vehicle simulation built with HTML, CSS, and vanilla JavaScript.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

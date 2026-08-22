@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Traffic Light Simulation</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Simulation Container -->
+  <div id="simulation-container">
+    
+    <!-- 1. Sky Scenery Layer -->
+    <div id="sky">
+      <!-- Sun -->
+      <div class="sun"></div>
+      
+      <!-- Drifting Clouds -->
+      <div class="cloud cloud-1"></div>
+      <div class="cloud cloud-2"></div>
+      <div class="cloud cloud-3"></div>
+      
+      <!-- Layered Mountains/Hills -->
+      <div class="hills-back"></div>
+      <div class="hills-front"></div>
+    </div>
+    
+    <!-- 2. Top Grass Meadow -->
+    <div id="grass-top">
+      <!-- Decorative Trees -->
+      <div class="tree tree-1">
+        <div class="tree-leaves"></div>
+        <div class="tree-trunk"></div>
+      </div>
+      <div class="tree tree-2">
+        <div class="tree-leaves"></div>
+        <div class="tree-trunk"></div>
+      </div>
+      <div class="tree tree-3">
+        <div class="tree-leaves"></div>
+        <div class="tree-trunk"></div>
+      </div>
+    </div>
+    
+    <!-- 3. High-Quality Asphalt Road -->
+    <div id="road">
+      <!-- Concrete Curbs -->
+      <div class="curb curb-top"></div>
+      <div class="curb curb-bottom"></div>
+      
+      <!-- Shoulder Lines -->
+      <div class="shoulder-line shoulder-top"></div>
+      <div class="shoulder-line shoulder-bottom"></div>
+      
+      <!-- Zebra Crossing -->
+      <div id="zebra-crossing">
+        <div class="stripe"></div>
+        <div class="stripe"></div>
+        <div class="stripe"></div>
+        <div class="stripe"></div>
+        <div class="stripe"></div>
+        <div class="stripe"></div>
+        <div class="stripe"></div>
+        <div class="stripe"></div>
+      </div>
+      
+      <!-- Solid White Stop Line -->
+      <div id="stop-line"></div>
+      
+      <!-- Dynamic Cars Container -->
+      <div id="cars-container"></div>
+    </div>
+    
+    <!-- 4. Bottom Grass Meadow -->
+    <div id="grass-bottom">
+      <!-- Decorative Trees -->
+      <div class="tree tree-4">
+        <div class="tree-leaves"></div>
+        <div class="tree-trunk"></div>
+      </div>
+      <div class="tree tree-5">
+        <div class="tree-leaves"></div>
+        <div class="tree-trunk"></div>
+      </div>
+      
+      <!-- Decorative Shrubs -->
+      <div class="shrub shrub-1"></div>
+      <div class="shrub shrub-2"></div>
+    </div>
+    
+    <!-- 5. Realistic Premium Traffic Light -->
+    <div id="traffic-light-container">
+      <div class="traffic-light-pole"></div>
+      <div class="traffic-light-housing">
+        <!-- Red Light Socket -->
+        <div class="light-socket">
+          <div class="light red" id="light-red"></div>
+          <div class="visor"></div>
+        </div>
+        <!-- Yellow Light Socket -->
+        <div class="light-socket">
+          <div class="light yellow" id="light-yellow"></div>
+          <div class="visor"></div>
+        </div>
+        <!-- Green Light Socket -->
+        <div class="light-socket">
+          <div class="light green" id="light-green"></div>
+          <div class="visor"></div>
+        </div>
+      </div>
+    </div>
+    
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

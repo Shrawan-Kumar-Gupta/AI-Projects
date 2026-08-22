@@ -1,0 +1,10 @@
+{
+  "name": "Apex Motion - 3D Gesture Racing",
+  "description": "AAA-quality 3D car racing game controlled via real-time webcam hand gestures using MediaPipe, Three.js, and custom arcade physics.",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

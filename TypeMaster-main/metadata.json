@@ -1,0 +1,6 @@
+{
+  "name": "TypeMaster AI",
+  "description": "A modern, responsive typing speed learning and testing platform featuring structured touch-typing lessons, real-time analytics, keyboard visualizers, and intelligent AI typing performance analysis.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

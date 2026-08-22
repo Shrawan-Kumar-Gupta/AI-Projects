@@ -1,0 +1,462 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body, html {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #55efc4;
+  font-family: 'Inter', sans-serif;
+}
+
+/* Main Simulation Viewport */
+#simulation-container {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: stretch;
+  align-items: stretch;
+}
+
+/* 1. Sky Scenery Layer */
+#sky {
+  flex: 3.5;
+  position: relative;
+  background: linear-gradient(to bottom, #74b9ff 0%, #81ecec 100%);
+  overflow: hidden;
+}
+
+/* Warm Radiant Sun */
+.sun {
+  position: absolute;
+  top: 40px;
+  left: 10%;
+  width: 80px;
+  height: 80px;
+  background: radial-gradient(circle, #fffbe0 20%, #ffd32a 100%);
+  border-radius: 50%;
+  box-shadow: 0 0 50px rgba(255, 211, 42, 0.7);
+}
+
+/* Drifting Clouds with varying animations */
+.cloud {
+  position: absolute;
+  background: #ffffff;
+  border-radius: 100px;
+  opacity: 0.9;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.06));
+}
+
+.cloud::before, .cloud::after {
+  content: '';
+  position: absolute;
+  background: #ffffff;
+  border-radius: 50%;
+}
+
+.cloud-1 {
+  width: 140px;
+  height: 45px;
+  top: 60px;
+  animation: drift 65s linear infinite;
+}
+
+.cloud-1::before {
+  width: 60px;
+  height: 60px;
+  top: -30px;
+  left: 20px;
+}
+
+.cloud-1::after {
+  width: 80px;
+  height: 80px;
+  top: -40px;
+  right: 20px;
+}
+
+.cloud-2 {
+  width: 110px;
+  height: 35px;
+  top: 130px;
+  animation: drift 45s linear infinite;
+  animation-delay: -20s;
+  opacity: 0.8;
+  transform: scale(0.8);
+}
+
+.cloud-2::before {
+  width: 45px;
+  height: 45px;
+  top: -22px;
+  left: 15px;
+}
+
+.cloud-2::after {
+  width: 60px;
+  height: 60px;
+  top: -30px;
+  right: 15px;
+}
+
+.cloud-3 {
+  width: 160px;
+  height: 50px;
+  top: 80px;
+  animation: drift 85s linear infinite;
+  animation-delay: -40s;
+  opacity: 0.85;
+  transform: scale(0.9);
+}
+
+.cloud-3::before {
+  width: 70px;
+  height: 70px;
+  top: -35px;
+  left: 25px;
+}
+
+.cloud-3::after {
+  width: 90px;
+  height: 90px;
+  top: -45px;
+  right: 25px;
+}
+
+@keyframes drift {
+  0% {
+    left: -200px;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+/* Layered Mountains / Hills */
+.hills-back {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 120px;
+  background: linear-gradient(to bottom, #55efc4 0%, #00b894 100%);
+  opacity: 0.35;
+  clip-path: polygon(0% 100%, 0% 75%, 15% 55%, 35% 80%, 55% 45%, 75% 70%, 90% 50%, 100% 65%, 100% 100%);
+}
+
+.hills-front {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 75px;
+  background: linear-gradient(to bottom, #26de81 0%, #20bf6b 100%);
+  opacity: 0.55;
+  clip-path: polygon(0% 100%, 0% 85%, 10% 70%, 30% 50%, 52% 80%, 75% 62%, 92% 78%, 100% 65%, 100% 100%);
+}
+
+/* 2. Top Grass Meadow */
+#grass-top {
+  height: 70px;
+  background: linear-gradient(to bottom, #20bf6b 0%, #26de81 100%);
+  position: relative;
+  border-bottom: 5px solid #1aa157;
+  z-index: 2;
+}
+
+/* 3. High-Quality Asphalt Road */
+#road {
+  height: 170px;
+  background-color: #2d3436;
+  position: relative;
+  box-shadow: 
+    inset 0 12px 18px rgba(0, 0, 0, 0.45), 
+    inset 0 -12px 18px rgba(0, 0, 0, 0.45);
+  z-index: 3;
+}
+
+/* Road Concrete Curbs */
+.curb {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 5px;
+  background: repeating-linear-gradient(90deg, #dcdde1 0px, #dcdde1 60px, #7f8c8d 60px, #7f8c8d 120px);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.3);
+}
+
+.curb-top {
+  top: 0;
+}
+
+.curb-bottom {
+  bottom: 0;
+}
+
+/* Clean Solid White Shoulder Lines */
+.shoulder-line {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background-color: rgba(255, 255, 255, 0.85);
+}
+
+.shoulder-top {
+  top: 15px;
+}
+
+.shoulder-bottom {
+  bottom: 15px;
+}
+
+/* Aligned Zebra Crossing */
+#zebra-crossing {
+  position: absolute;
+  right: 35%;
+  top: 15px;
+  bottom: 15px;
+  width: 75px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  z-index: 4;
+}
+
+.stripe {
+  width: 100%;
+  height: 12px;
+  background-color: rgba(255, 255, 255, 0.92);
+  border-radius: 2px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+/* Solid White Stop Line */
+#stop-line {
+  position: absolute;
+  right: calc(35% + 95px); /* Positioned exactly before crossing */
+  top: 15px;
+  bottom: 15px;
+  width: 8px;
+  background-color: rgba(255, 255, 255, 0.95);
+  border-radius: 1px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  z-index: 4;
+}
+
+/* Dynamic Cars Container */
+#cars-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 5;
+  overflow: visible;
+}
+
+/* 4. Bottom Grass Meadow */
+#grass-bottom {
+  flex: 2.2;
+  background: linear-gradient(to bottom, #26de81 0%, #20bf6b 100%);
+  position: relative;
+  border-top: 5px solid #1aa157;
+  z-index: 2;
+}
+
+/* Decorative Minimal Vector Trees */
+.tree {
+  position: absolute;
+  width: 50px;
+  height: 75px;
+}
+
+.tree-trunk {
+  position: absolute;
+  bottom: 0;
+  left: 22px;
+  width: 6px;
+  height: 25px;
+  background: linear-gradient(to right, #8d6e63, #5d4037);
+  border-radius: 2px;
+}
+
+.tree-leaves {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 50px;
+  height: 55px;
+  background: radial-gradient(circle at 35% 35%, #2ecc71 0%, #27ae60 100%);
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  box-shadow: 
+    0 4px 8px rgba(0, 0, 0, 0.15),
+    inset -5px -5px 0 rgba(0, 0, 0, 0.1);
+}
+
+/* Set up Tree Positions */
+.tree-1 { left: 15%; bottom: 12px; transform: scale(0.9); }
+.tree-2 { left: 45%; bottom: 8px; transform: scale(1.1); }
+.tree-3 { left: 80%; bottom: 15px; transform: scale(0.95); }
+.tree-4 { left: 25%; top: 20px; transform: scale(1.1); }
+.tree-5 { left: 70%; top: 35px; transform: scale(1.0); }
+
+/* Decorative Shrubs */
+.shrub {
+  position: absolute;
+  background: radial-gradient(circle at 30% 30%, #2ecc71 0%, #218c53 100%);
+  border-radius: 50% 50% 50% 50% / 50% 50% 40% 40%;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.12);
+}
+
+.shrub-1 {
+  width: 35px;
+  height: 25px;
+  left: 8%;
+  top: 40px;
+}
+
+.shrub-2 {
+  width: 42px;
+  height: 30px;
+  left: 55%;
+  top: 25px;
+}
+
+/* 5. Realistic Premium Traffic Light */
+#traffic-light-container {
+  position: absolute;
+  right: calc(35% - 85px); /* Positioned relative to zebra crossing, 85px to the right of its left edge */
+  top: calc(50% - 60px);   /* Vertically aligned beside the road */
+  width: 44px;
+  height: 240px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.traffic-light-pole {
+  position: absolute;
+  bottom: 0;
+  width: 10px;
+  height: 140px;
+  background: linear-gradient(90deg, #7f8c8d 0%, #34495e 50%, #2c3e50 100%);
+  border-radius: 3px;
+  box-shadow: 
+    3px 5px 8px rgba(0, 0, 0, 0.35),
+    inset 1px 0 2px rgba(255, 255, 255, 0.2);
+}
+
+.traffic-light-housing {
+  position: absolute;
+  top: 0;
+  width: 42px;
+  height: 110px;
+  background: linear-gradient(135deg, #2c3e50 0%, #1e272e 100%);
+  border: 3.5px solid #34495e;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  align-items: center;
+  padding: 8px 0;
+  box-shadow: 
+    0 10px 22px rgba(0, 0, 0, 0.45), 
+    inset 0 3px 5px rgba(255, 255, 255, 0.15);
+}
+
+/* Circular Sockets */
+.light-socket {
+  position: relative;
+  width: 26px;
+  height: 26px;
+  background-color: #0f171e;
+  border-radius: 50%;
+  box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.85);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Transparent Glassy Circular Lights */
+.light {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  opacity: 0.12; /* Dim when inactive */
+  transition: opacity 0.25s ease-in-out, box-shadow 0.25s ease-in-out;
+}
+
+.light.red {
+  background: radial-gradient(circle at 35% 35%, #ff7675 20%, #d63031 80%, #b33939 100%);
+}
+
+.light.yellow {
+  background: radial-gradient(circle at 35% 35%, #ffeaa7 20%, #fdcb6e 80%, #d5a6bd 100%);
+}
+
+.light.green {
+  background: radial-gradient(circle at 35% 35%, #55efc4 20%, #00b894 80%, #01a3a4 100%);
+}
+
+/* Deep Vivid Glows for Active Lights */
+.light.red.active {
+  opacity: 1;
+  box-shadow: 
+    0 0 12px #d63031, 
+    0 0 25px #ff7675, 
+    inset 0 2px 4px rgba(255, 255, 255, 0.5);
+}
+
+.light.yellow.active {
+  opacity: 1;
+  box-shadow: 
+    0 0 12px #fdcb6e, 
+    0 0 25px #ffeaa7, 
+    inset 0 2px 4px rgba(255, 255, 255, 0.5);
+}
+
+.light.green.active {
+  opacity: 1;
+  box-shadow: 
+    0 0 12px #00b894, 
+    0 0 25px #55efc4, 
+    inset 0 2px 4px rgba(255, 255, 255, 0.5);
+}
+
+/* Semi-circular visors/hoods */
+.visor {
+  position: absolute;
+  top: -5px;
+  left: 1px;
+  width: 24px;
+  height: 11px;
+  border-top: 3px solid #1e272e;
+  border-radius: 12px 12px 0 0;
+  background-color: rgba(30, 39, 46, 0.95);
+  pointer-events: none;
+}
+
+/* 6. Car Elements styling */
+.car {
+  position: absolute;
+  width: 120px;
+  height: 44px;
+  top: calc(50% - 22px); /* Centered vertically on the road lane */
+  will-change: transform;
+}
+
+.car-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}

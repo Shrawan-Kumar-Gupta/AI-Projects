@@ -1,0 +1,6 @@
+{
+  "name": "VoyageAI – Intelligent AI Travel Planner",
+  "description": "Intelligent AI Travel Planner with Smart Itinerary, Live Maps, Budget Planning, Weather Intelligence, and Personalized Recommendations",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

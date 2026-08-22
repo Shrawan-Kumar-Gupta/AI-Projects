@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Traffic Management System Simulation</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="simulation-viewport">
+    <!-- Top Grass & Sidewalk Area -->
+    <div class="grass top-grass">
+      <div class="signal-assembly">
+        <div class="signal-pole"></div>
+        <div class="traffic-light-housing" id="traffic-light">
+          <div class="light red active"></div>
+          <div class="light yellow"></div>
+          <div class="light green"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Straight Horizontal Road -->
+    <div class="road" id="road">
+      <div class="sidewalk top-sidewalk"></div>
+
+      <div class="road-surface">
+        <div class="road-edge top-edge"></div>
+        <div class="center-line"></div>
+        <div class="road-edge bottom-edge"></div>
+
+        <!-- Stop Line (Placed before zebra crossing with ~90px gap) -->
+        <div class="stop-line" id="stop-line">
+          <span class="stop-label">STOP</span>
+        </div>
+
+        <!-- Realistic Zebra Crossing -->
+        <div class="zebra-crossing" id="zebra-crossing">
+          <div class="stripe"></div>
+          <div class="stripe"></div>
+          <div class="stripe"></div>
+          <div class="stripe"></div>
+          <div class="stripe"></div>
+          <div class="stripe"></div>
+          <div class="stripe"></div>
+        </div>
+
+        <!-- Moving Cars Container -->
+        <div class="cars-container" id="cars-container"></div>
+      </div>
+
+      <div class="sidewalk bottom-sidewalk"></div>
+    </div>
+
+    <!-- Bottom Grass Area -->
+    <div class="grass bottom-grass">
+      <div class="project-title-overlay">
+        <h1>Traffic Management System</h1>
+        <p>Single Road Traffic Signal Simulation</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

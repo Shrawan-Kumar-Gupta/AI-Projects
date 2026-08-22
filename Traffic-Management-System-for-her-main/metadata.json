@@ -1,0 +1,6 @@
+{
+  "name": "Traffic Light Simulation",
+  "description": "A modern, realistic, and minimal traffic light simulation featuring cars moving from left to right, controlled by an active traffic signal.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

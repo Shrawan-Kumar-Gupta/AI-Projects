@@ -1,0 +1,6 @@
+{
+  "name": "Advanced AI Chatbot",
+  "description": "A modern, full-featured AI chatbot web application inspired by leading assistants, featuring streaming responses, image generation, file analysis, web search, memory, and custom user authentication.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

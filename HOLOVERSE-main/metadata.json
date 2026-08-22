@@ -1,0 +1,6 @@
+{
+  "name": "HoloVerse",
+  "description": "An ultra-modern, interactive, 3D holographic workspace powered by gesture recognition, speech commands, and JARVIS AI.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
